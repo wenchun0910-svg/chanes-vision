@@ -2,80 +2,83 @@
 @import url('https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap');
 
 :root {
-  /* 主色與強調色 (強化對比，全站文字皆 >= WCAG AA 4.5:1) */
-  --primary: #a82c58;
-  --primary-hover: #891f45;
-  --primary-text: #8f1d47;
-  --primary-light: #fbe3ea;
-  --accent: #d97706;
-  --accent-hover: #b45309;
-  --accent-text: #92400e;
-  --accent-light: #fef0d5;
+  /* 主色與強調色 (強化對比，全站文字皆 >= WCAG AA 4.5:1，搭配繪本童趣立體感) */
+  --primary: #b91c4a;
+  --primary-hover: #96143a;
+  --primary-text: #8f163b;
+  --primary-light: #ffe4ec;
+  --accent: #ea580c;
+  --accent-hover: #c2410c;
+  --accent-text: #9a3412;
+  --accent-light: #ffedd5;
   --badge-bg: #b45309;
   --badge-ink: #ffffff;
+  --toy-lip: #8f163b;
 
   /* 預設主題：櫻花 (預設/黃昏) */
   --bg: #fdf0f2;
-  --surface: rgba(255, 255, 255, 0.97);
+  --surface: rgba(255, 255, 255, 0.98);
   --surface-solid: #ffffff;
   --surface-card: #fff6f8;
-  --ink: #1a0f14;
-  --muted: #4e323c;
-  --line: rgba(143, 29, 71, 0.34);
-  --glass-bg: rgba(255, 255, 255, 0.94);
-  --shadow: 0 8px 24px rgba(26, 15, 20, 0.18);
-  --shadow-lg: 0 14px 36px rgba(26, 15, 20, 0.26);
+  --ink: #170a10;
+  --muted: #4a2a36;
+  --line: rgba(143, 22, 59, 0.42);
+  --glass-bg: rgba(255, 255, 255, 0.96);
+  --shadow: 0 4px 0 rgba(143, 22, 59, 0.28), 0 10px 24px rgba(23, 10, 16, 0.18);
+  --shadow-lg: 0 6px 0 rgba(143, 22, 59, 0.3), 0 16px 36px rgba(23, 10, 16, 0.25);
 
   --font-title: 'LXGW WenKai TC', 'Noto Sans TC', cursive, sans-serif;
   --font-body: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   --safe-bottom: env(safe-area-inset-bottom, 16px);
-  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 /* 主題 2：奶霜 (白天) */
 html[data-theme="cream"] {
   --bg: #fbf6ee;
-  --surface: rgba(255, 254, 250, 0.98);
-  --surface-solid: #fffefa;
-  --surface-card: #faf2e3;
-  --ink: #1a140d;
-  --muted: #4a3f32;
-  --primary: #a82c58;
-  --primary-hover: #891f45;
-  --primary-text: #8f1d47;
-  --primary-light: #fbe3ea;
-  --accent: #d97706;
-  --accent-text: #8c3b07;
+  --surface: rgba(255, 255, 252, 0.98);
+  --surface-solid: #ffffff;
+  --surface-card: #fef6e4;
+  --ink: #17110a;
+  --muted: #47392a;
+  --primary: #b91c4a;
+  --primary-hover: #96143a;
+  --primary-text: #8f163b;
+  --primary-light: #ffe4ec;
+  --accent: #ea580c;
+  --accent-text: #8c3504;
   --badge-bg: #9a3412;
   --badge-ink: #ffffff;
-  --line: rgba(140, 59, 7, 0.34);
-  --glass-bg: rgba(255, 253, 247, 0.95);
-  --shadow: 0 8px 24px rgba(26, 20, 13, 0.18);
-  --shadow-lg: 0 14px 36px rgba(26, 20, 13, 0.26);
+  --toy-lip: #7c2d12;
+  --line: rgba(124, 45, 18, 0.4);
+  --glass-bg: rgba(255, 254, 249, 0.96);
+  --shadow: 0 4px 0 rgba(124, 45, 18, 0.26), 0 10px 24px rgba(23, 17, 10, 0.18);
+  --shadow-lg: 0 6px 0 rgba(124, 45, 18, 0.28), 0 16px 36px rgba(23, 17, 10, 0.26);
 }
 
-/* 主題 3：紫夜 (夜晚 - 亮字配深底高對比) */
+/* 主題 3：紫夜 (夜晚 - 亮字配深底高對比＋糖果霓虹童趣) */
 html[data-theme="night"] {
   --bg: #2a1f33;
-  --surface: rgba(26, 18, 36, 0.96);
-  --surface-solid: #1b1326;
-  --surface-card: #2b1f3d;
+  --surface: rgba(22, 14, 36, 0.97);
+  --surface-solid: #160e24;
+  --surface-card: #261a3b;
   --ink: #ffffff;
-  --muted: #e5d8f5;
-  --primary: #d93f78;
-  --primary-hover: #ec568d;
-  --primary-text: #ff94be;
-  --accent: #f59e0b;
+  --muted: #ede2fa;
+  --primary: #e11d68;
+  --primary-hover: #f43f82;
+  --primary-text: #ff99c8;
+  --accent: #fbbf24;
   --accent-text: #ffd166;
-  --badge-bg: #fbbf24;
-  --badge-ink: #1b1326;
-  --line: rgba(255, 195, 230, 0.42);
-  --glass-bg: rgba(24, 16, 34, 0.94);
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
-  --shadow-lg: 0 16px 42px rgba(0, 0, 0, 0.72);
-  --primary-light: #4a2342;
-  --accent-light: #473216;
+  --badge-bg: #ffd166;
+  --badge-ink: #160e24;
+  --toy-lip: #0a0512;
+  --line: rgba(255, 185, 225, 0.5);
+  --glass-bg: rgba(22, 14, 36, 0.95);
+  --shadow: 0 4px 0 rgba(0, 0, 0, 0.65), 0 10px 28px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 6px 0 rgba(0, 0, 0, 0.72), 0 16px 42px rgba(0, 0, 0, 0.7);
+  --primary-light: #471d3d;
+  --accent-light: #4a3110;
 }
 
 *, *::before, *::after {
@@ -150,24 +153,24 @@ body {
   pointer-events: auto;
   transform: translate(-50%, -100%);
   background: var(--surface-solid);
-  border: 2px solid var(--primary-text);
+  border: 2.5px solid var(--primary-text);
   color: var(--ink);
-  padding: 6px 12px;
-  border-radius: 20px;
+  padding: 6px 13px;
+  border-radius: 22px;
   font-family: var(--font-title);
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 700;
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 6px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
-  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.3s;
+  gap: 7px;
+  box-shadow: 0 4px 0 var(--toy-lip), 0 8px 18px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.25s;
   white-space: nowrap;
 }
 
 .island-label:hover {
-  transform: translate(-50%, -115%) scale(1.08);
+  transform: translate(-50%, -118%) scale(1.08);
   background: var(--primary);
   color: #ffffff;
   border-color: #ffffff;
@@ -177,11 +180,24 @@ body {
   background: var(--badge-bg);
   color: var(--badge-ink);
   font-size: 11px;
-  padding: 2px 7px;
-  border-radius: 10px;
+  padding: 2px 8px;
+  border-radius: 12px;
   font-family: var(--font-body);
   font-weight: 700;
 }
+
+/* 各島標籤童趣高對比彩色徽章 */
+.island-label:nth-of-type(2) .badge { background: #0369a1; color: #ffffff; }
+.island-label:nth-of-type(3) .badge { background: #047857; color: #ffffff; }
+.island-label:nth-of-type(4) .badge { background: #6d28d9; color: #ffffff; }
+.island-label:nth-of-type(5) .badge { background: #b91c4a; color: #ffffff; }
+.island-label:nth-of-type(6) .badge { background: #b45309; color: #ffffff; }
+
+html[data-theme="night"] .island-label:nth-of-type(2) .badge { background: #38bdf8; color: #160e24; }
+html[data-theme="night"] .island-label:nth-of-type(3) .badge { background: #4ade80; color: #160e24; }
+html[data-theme="night"] .island-label:nth-of-type(4) .badge { background: #c084fc; color: #160e24; }
+html[data-theme="night"] .island-label:nth-of-type(5) .badge { background: #fb7185; color: #160e24; }
+html[data-theme="night"] .island-label:nth-of-type(6) .badge { background: #ffd166; color: #160e24; }
 
 /* 對話泡泡浮動層 */
 .dialogue-bubble {
@@ -310,9 +326,9 @@ body {
   background: var(--glass-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1.5px solid var(--line);
+  border: 2px solid var(--line);
   padding: 8px 16px;
-  border-radius: 24px;
+  border-radius: 26px;
   box-shadow: var(--shadow);
   display: flex;
   align-items: center;
@@ -320,21 +336,28 @@ body {
 }
 
 .brand-mascot {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #a7f3d0, #34d399);
+  background: linear-gradient(135deg, #fde047, #34d399);
+  border: 2.5px solid #f59e0b;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 22px;
-  box-shadow: 0 4px 10px rgba(52, 211, 153, 0.3);
+  box-shadow: 0 3px 0 #b45309, 0 5px 12px rgba(52, 211, 153, 0.35);
   cursor: pointer;
+  animation: mascotBob 3.2s ease-in-out infinite;
   transition: transform 0.2s;
 }
 
+@keyframes mascotBob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(6deg); }
+}
+
 .brand-mascot:hover {
-  transform: scale(1.1) rotate(5deg);
+  transform: scale(1.14) rotate(8deg);
 }
 
 .brand-info h1 {
@@ -366,7 +389,7 @@ body {
   min-width: 44px;
   padding: 8px 14px;
   border-radius: 22px;
-  border: 1.5px solid var(--line);
+  border: 2px solid var(--line);
   background: var(--glass-bg);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -387,6 +410,10 @@ body {
   color: #fff;
   border-color: var(--primary);
   transform: translateY(-2px);
+}
+
+.btn-pill:active {
+  transform: translateY(1px);
 }
 
 .btn-pill.active {
@@ -420,41 +447,46 @@ body {
 
 .top-enrollment-btn {
   pointer-events: auto;
-  min-height: 46px;
-  padding: 10px 22px;
+  min-height: 48px;
+  padding: 10px 24px;
   border-radius: 999px;
-  border: 2px solid #ffffff;
-  background: linear-gradient(135deg, #c2410c, #d97706);
+  border: 2.5px solid #ffffff;
+  background: linear-gradient(135deg, #c2410c, #ea580c);
   color: #ffffff;
   font-family: var(--font-title);
-  font-size: 16px;
+  font-size: 16.5px;
   font-weight: 700;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.6px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 8px 24px rgba(180, 83, 9, 0.42), 0 0 0 3px rgba(245, 158, 11, 0.28);
+  box-shadow: 0 5px 0 #7c2d12, 0 10px 24px rgba(124, 45, 18, 0.42), 0 0 0 4px rgba(251, 191, 36, 0.45);
   transition: var(--transition);
   white-space: nowrap;
 }
 
 .top-enrollment-btn:hover {
-  background: linear-gradient(135deg, #9a3412, #b45309);
+  background: linear-gradient(135deg, #9a3412, #c2410c);
   transform: translateY(-2px) scale(1.04);
-  box-shadow: 0 12px 28px rgba(154, 52, 18, 0.52), 0 0 0 4px rgba(245, 158, 11, 0.4);
+  box-shadow: 0 7px 0 #7c2d12, 0 14px 28px rgba(124, 45, 18, 0.5), 0 0 0 5px rgba(251, 191, 36, 0.6);
+}
+
+.top-enrollment-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #7c2d12, 0 6px 14px rgba(124, 45, 18, 0.35);
 }
 
 html[data-theme="night"] .top-enrollment-btn {
-  background: linear-gradient(135deg, #f59e0b, #fbbf24);
-  color: #1b1326;
-  border-color: #fef3c7;
-  box-shadow: 0 8px 24px rgba(251, 191, 36, 0.42), 0 0 0 3px rgba(251, 191, 36, 0.25);
+  background: linear-gradient(135deg, #fbbf24, #fde047);
+  color: #160e24;
+  border-color: #ffffff;
+  box-shadow: 0 5px 0 #b45309, 0 10px 24px rgba(251, 191, 36, 0.45), 0 0 0 4px rgba(253, 224, 71, 0.35);
 }
 
 html[data-theme="night"] .top-enrollment-btn:hover {
-  background: linear-gradient(135deg, #fbbf24, #fde68a);
+  background: linear-gradient(135deg, #fde047, #fef08a);
 }
 
 @media (max-width: 1260px) {
@@ -638,14 +670,24 @@ html[data-theme="night"] .top-enrollment-btn:hover {
   max-width: 100vw;
   height: 100vh;
   background: var(--surface-solid);
-  border-left: 1px solid var(--line);
-  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.2);
+  border-left: 2.5px solid var(--line);
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.25);
   z-index: 50;
   display: flex;
   flex-direction: column;
   transform: translateX(105%);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
+}
+
+.drawer-panel::before,
+.modal-content::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 7px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, #e11d48 0%, #f97316 20%, #facc15 40%, #10b981 60%, #0ea5e9 80%, #8b5cf6 100%);
 }
 
 .drawer-panel.open {
@@ -718,12 +760,17 @@ html[data-theme="night"] .top-enrollment-btn:hover {
 
 .stat-card {
   background: var(--surface-card);
-  border: 1.5px solid var(--line);
-  border-radius: 12px;
+  border: 2px solid var(--line);
+  border-top: 4px solid #e11d48;
+  border-radius: 16px;
   padding: 12px;
   text-align: center;
   box-shadow: var(--shadow);
 }
+
+.stat-card:nth-child(4n+2) { border-top-color: #ea580c; }
+.stat-card:nth-child(4n+3) { border-top-color: #059669; }
+.stat-card:nth-child(4n+4) { border-top-color: #0284c7; }
 
 .stat-value {
   font-size: 18px;
@@ -735,11 +782,11 @@ html[data-theme="night"] .top-enrollment-btn:hover {
 .stat-label {
   font-size: 12px;
   color: var(--muted);
-  font-weight: 500;
+  font-weight: 600;
   margin-top: 3px;
 }
 
-/* 核心指標項目 */
+/* 核心指標項目 (四大願景繽紛色條) */
 .vision-list {
   display: flex;
   flex-direction: column;
@@ -748,12 +795,16 @@ html[data-theme="night"] .top-enrollment-btn:hover {
 
 .vision-card {
   background: var(--surface-card);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--accent);
-  border-radius: 0 10px 10px 0;
-  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  border-left: 5px solid #e11d48;
+  border-radius: 6px 14px 14px 6px;
+  padding: 11px 14px;
   box-shadow: var(--shadow);
 }
+
+.vision-card:nth-child(4n+2) { border-left-color: #ea580c; }
+.vision-card:nth-child(4n+3) { border-left-color: #059669; }
+.vision-card:nth-child(4n+4) { border-left-color: #0284c7; }
 
 .vision-role {
   font-weight: 700;

@@ -12,6 +12,11 @@ window.IslandScene = (function() {
   let starsParticles;
   let islandsGroup;
   let bridgesGroup;
+  let rainbowGroup = null;
+  let balloons = [];
+  let kites = [];
+  let sunOrb = null;
+  let moonOrb = null;
   let animId = null;
 
   // 動態狀態
@@ -35,40 +40,40 @@ window.IslandScene = (function() {
     'island-05': { x: 0,   z: 32,  r: 11, name: '卓越榮譽島', title: '榮譽榜' }
   };
 
-  // 主題與時段色彩定義 (強化沙漠金沙 vs 碧海 vs 綠洲對比度)
+  // 主題與時段色彩定義 (強化鮮明色彩對比與童趣繪本氛圍)
   const THEME_SKY_COLORS = {
     day: {
-      top: 0xbae6fd,
-      bottom: 0xe0f2fe,
-      fog: 0xdbeafe,
-      sun: 0xfff8e7,
-      sunIntensity: 1.35,
-      hemiSky: 0xe0f2fe,
-      hemiGround: 0x9a5b13,
-      sea: 0x0b84b8,
-      sand: 0xeab652
+      top: 0x7dd3fc,
+      bottom: 0xbae6fd,
+      fog: 0xbde8fe,
+      sun: 0xfff8e1,
+      sunIntensity: 1.42,
+      hemiSky: 0xdbeafe,
+      hemiGround: 0x92400e,
+      sea: 0x0284c7,
+      sand: 0xf6c453
     },
     dusk: {
-      top: 0xf472b6,
+      top: 0xec4899,
       bottom: 0xfb7185,
-      fog: 0xf9a8d4,
+      fog: 0xf472b6,
       sun: 0xff8c38,
-      sunIntensity: 1.25,
-      hemiSky: 0xf472b6,
+      sunIntensity: 1.28,
+      hemiSky: 0xf9a8d4,
       hemiGround: 0x7c2d12,
       sea: 0x0369a1,
-      sand: 0xd97706
+      sand: 0xe69f3a
     },
     night: {
-      top: 0x090612,
-      bottom: 0x1e1330,
-      fog: 0x1a102b,
+      top: 0x090514,
+      bottom: 0x1b1030,
+      fog: 0x170d29,
       sun: 0x818cf8,
-      sunIntensity: 0.55,
-      hemiSky: 0x4338ca,
+      sunIntensity: 0.62,
+      hemiSky: 0x4f46e5,
       hemiGround: 0x1e1b4b,
-      sea: 0x0a1430,
-      sand: 0x854d0e
+      sea: 0x09132e,
+      sand: 0x92400e
     }
   };
 
@@ -126,6 +131,7 @@ window.IslandScene = (function() {
     buildAllIslands();
     buildBridges();
     buildDistantMountains();
+    buildStorybookExtras();
 
     // 視窗縮放監聽
     window.addEventListener('resize', onWindowResize);
@@ -238,8 +244,13 @@ window.IslandScene = (function() {
     // 1. 金黃沙丘主體 (分 3 層色階：沙灘、沙丘、砂岩底座)
     const islandGeo = new THREE.CylinderGeometry(radius, radius * 0.75, 7, 36, 4);
     
-    // 角度噪聲擾動海岸線，打破正圓/正六角
+    // 角度噪聲擾動海岸線＋3 層色階頂點著色（金黃沙丘 / 暖橘沙灘 / 焦糖砂岩峭壁）
     const pos = islandGeo.attributes.position;
+    const colors = [];
+    const cTop = new THREE.Color(0xf7c95c);
+    const cMid = new THREE.Color(0xe59b3c);
+    const cCliff = new THREE.Color(0xb85d27);
+
     for (let i = 0; i < pos.count; i++) {
       let x = pos.getX(i);
       let y = pos.getY(i);
@@ -249,20 +260,27 @@ window.IslandScene = (function() {
         // 沙丘頂部波狀起伏
         const noise = Math.sin(x * 0.4) * Math.cos(z * 0.4) * 0.85;
         pos.setY(i, y + noise);
+        colors.push(cTop.r, cTop.g, cTop.b);
       } else {
         // 海岸線邊緣不規則推擠
         const angle = Math.atan2(z, x);
         const bump = Math.sin(angle * 5) * 0.8 + Math.cos(angle * 3) * 0.6;
         pos.setX(i, x + (x !== 0 ? (x / Math.abs(x)) * bump * 0.5 : 0));
         pos.setZ(i, z + (z !== 0 ? (z / Math.abs(z)) * bump * 0.5 : 0));
+        if (y > -0.6) {
+          colors.push(cMid.r, cMid.g, cMid.b);
+        } else {
+          colors.push(cCliff.r, cCliff.g, cCliff.b);
+        }
       }
     }
+    islandGeo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
     islandGeo.computeVertexNormals();
 
     const sandMat = new THREE.MeshStandardMaterial({
-      color: 0xeab652, // 飽滿金黃沙漠色，與碧海形成鮮明對比
-      roughness: 0.82,
-      metalness: 0.05,
+      vertexColors: true,
+      roughness: 0.78,
+      metalness: 0.04,
       flatShading: true
     });
     const islandMesh = new THREE.Mesh(islandGeo, sandMat);
@@ -417,9 +435,20 @@ window.IslandScene = (function() {
   // 精緻微縮小道具 (長椅、木箱、告示牌、路燈、小水井、櫻花樹)
   function createDetailedProps(parent, radius, id) {
     // 1. 低多邊形小房子 (窗戶夜間亮起)
+    // 1. 低多邊形童趣糖果屋 (每座島獨特活潑屋頂色，窗戶夜間亮起)
+    const housePalettes = {
+      'center':    { wall: 0xfff8dc, roof: 0xe11d48 },
+      'island-01': { wall: 0xfef3c7, roof: 0xf97316 },
+      'island-02': { wall: 0xecfdf5, roof: 0x0d9488 },
+      'island-03': { wall: 0xf3e8ff, roof: 0x7c3aed },
+      'island-04': { wall: 0xffe4e6, roof: 0xdb2777 },
+      'island-05': { wall: 0xe0f2fe, roof: 0x2563eb }
+    };
+    const palette = housePalettes[id] || { wall: 0xfef08a, roof: 0xa82c58 };
+
     const house = new THREE.Group();
     const wallGeo = new THREE.BoxGeometry(2.4, 2, 2.2);
-    const wallMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, flatShading: true });
+    const wallMat = new THREE.MeshStandardMaterial({ color: palette.wall, flatShading: true });
     const wall = new THREE.Mesh(wallGeo, wallMat);
     wall.position.y = 1;
     wall.castShadow = true;
@@ -427,22 +456,45 @@ window.IslandScene = (function() {
 
     const roofGeo = new THREE.ConeGeometry(2.2, 1.4, 4);
     roofGeo.rotateY(Math.PI / 4);
-    const roofMat = new THREE.MeshStandardMaterial({ color: 0xa82c58, flatShading: true });
+    const roofMat = new THREE.MeshStandardMaterial({ color: palette.roof, flatShading: true });
     const roof = new THREE.Mesh(roofGeo, roofMat);
     roof.position.y = 2.7;
     roof.castShadow = true;
     house.add(roof);
 
+    // 可愛小門
+    const door = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.9, 0.1), new THREE.MeshStandardMaterial({ color: 0x92400e }));
+    door.position.set(0.55, 0.45, 1.12);
+    house.add(door);
+
     // 夜晚發光窗戶
     const winGeo = new THREE.PlaneGeometry(0.6, 0.6);
     const winMat = new THREE.MeshBasicMaterial({ color: 0x334155 });
     const win = new THREE.Mesh(winGeo, winMat);
-    win.position.set(0, 1.2, 1.12);
+    win.position.set(-0.4, 1.2, 1.12);
     house.add(win);
     nightLights.push({ mesh: win, dayColor: 0x334155, nightColor: 0xfde047 });
 
     house.position.set(radius * 0.45, 4.7, radius * 0.4);
     parent.add(house);
+
+    // 1.5 童趣彩色花圃（繽紛小花朵點綴各島）
+    const flowerColors = [0xff4d6d, 0xffbe0b, 0x3a86ff, 0x8338ec, 0xff6b9d];
+    const stemMat = new THREE.MeshStandardMaterial({ color: 0x16a34a });
+    for (let f = 0; f < 6; f++) {
+      const fAngle = (f / 6) * Math.PI * 1.1 + 0.5;
+      const fx = Math.cos(fAngle) * (radius * 0.62);
+      const fz = Math.sin(fAngle) * (radius * 0.62);
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.42, 4), stemMat);
+      stem.position.set(fx, 4.9, fz);
+      parent.add(stem);
+      const bud = new THREE.Mesh(
+        new THREE.DodecahedronGeometry(0.24),
+        new THREE.MeshStandardMaterial({ color: flowerColors[f % flowerColors.length], flatShading: true })
+      );
+      bud.position.set(fx, 5.18, fz);
+      parent.add(bud);
+    }
 
     // 2. 街角復古路燈 (柱＋發光球)
     const poleMat = new THREE.MeshStandardMaterial({ color: 0x374151 });
@@ -576,15 +628,38 @@ window.IslandScene = (function() {
       spire.position.set(0, 10.8, 0);
       landmark.add(spire);
 
-      // 毛毛蟲公共藝術 (四節彩球)
+      // 超萌毛毛蟲公共藝術 (五節繽紛彩球＋圓圓大眼睛＋小觸角)
       const caterpillar = new THREE.Group();
-      const colors = [0x10b981, 0x34d399, 0xa7f3d0, 0xfacc15];
-      for (let c = 0; c < 4; c++) {
-        const seg = new THREE.Mesh(new THREE.SphereGeometry(0.45 - c * 0.05, 8, 8), new THREE.MeshStandardMaterial({ color: colors[c], flatShading: true }));
-        seg.position.set(c * 0.65, Math.sin(c * 0.8) * 0.25, 0);
+      const colors = [0x10b981, 0x34d399, 0xfacc15, 0xf97316, 0xec4899];
+      for (let c = 0; c < 5; c++) {
+        const seg = new THREE.Mesh(new THREE.SphereGeometry(0.5 - c * 0.04, 10, 10), new THREE.MeshStandardMaterial({ color: colors[c], flatShading: true }));
+        seg.position.set(c * 0.68, Math.sin(c * 0.9) * 0.28 + 0.35, 0);
+        seg.castShadow = true;
         caterpillar.add(seg);
       }
-      caterpillar.position.set(-1.2, 4.9, 2.8);
+      // 大眼睛
+      const eyeWhiteMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      const pupilMat = new THREE.MeshBasicMaterial({ color: 0x111827 });
+      for (let ez of [-0.2, 0.2]) {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 8), eyeWhiteMat);
+        eye.position.set(-0.42, 0.52, ez);
+        caterpillar.add(eye);
+        const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.07, 6, 6), pupilMat);
+        pupil.position.set(-0.53, 0.52, ez);
+        caterpillar.add(pupil);
+      }
+      // 可愛小觸角
+      const antMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b });
+      for (let az of [-0.18, 0.18]) {
+        const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.42, 5), antMat);
+        ant.position.set(-0.2, 0.95, az);
+        ant.rotation.z = 0.35;
+        caterpillar.add(ant);
+        const tip = new THREE.Mesh(new THREE.SphereGeometry(0.08, 6, 6), new THREE.MeshStandardMaterial({ color: 0xef4444 }));
+        tip.position.set(-0.32, 1.15, az);
+        caterpillar.add(tip);
+      }
+      caterpillar.position.set(-1.6, 4.7, 3.2);
       landmark.add(caterpillar);
 
     } else if (id === 'island-02') {
@@ -749,6 +824,17 @@ window.IslandScene = (function() {
       lighthouse.position.set(-4.2, 4.7, 3.2);
       landmark.add(lighthouse);
       landmark.userData.lighthouse = lighthouse;
+
+      // 💧 卓越榮譽島清澈小瀑布（從島緣垂落至海面＋白色浪花）
+      const wfMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.88 });
+      const waterfall = new THREE.Mesh(new THREE.BoxGeometry(1.5, 5.2, 0.35), wfMat);
+      waterfall.position.set(radius * 0.82, 2.2, 1.8);
+      waterfall.rotation.y = Math.PI / 2;
+      landmark.add(waterfall);
+      const splash = new THREE.Mesh(new THREE.DodecahedronGeometry(0.85), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 }));
+      splash.scale.set(1.2, 0.5, 1.4);
+      splash.position.set(radius * 0.88, -0.1, 1.8);
+      landmark.add(splash);
     }
 
     parent.add(landmark);
@@ -805,8 +891,122 @@ window.IslandScene = (function() {
         bridge.add(pillar);
       }
 
+      // 🎏 跨島木橋繽紛慶典彩旗串（童趣園遊會氛圍）
+      const flagColors = [0xef4444, 0xfacc15, 0x38bdf8, 0xec4899, 0x22c55e];
+      const deckLen = dist * 0.72;
+      const flagCount = 5;
+      for (let side of [-1.05, 1.05]) {
+        for (let fi = 0; fi < flagCount; fi++) {
+          const zOff = -deckLen * 0.38 + (fi / (flagCount - 1)) * (deckLen * 0.76);
+          const post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.0, 5), railingMat);
+          post.position.set(side, 0.5, zOff);
+          bridge.add(post);
+
+          const flag = new THREE.Mesh(
+            new THREE.ConeGeometry(0.26, 0.45, 3),
+            new THREE.MeshStandardMaterial({ color: flagColors[fi % flagColors.length], flatShading: true })
+          );
+          flag.rotation.x = Math.PI;
+          flag.position.set(side, 0.92, zOff);
+          bridge.add(flag);
+        }
+      }
+
       bridgesGroup.add(bridge);
     });
+  }
+
+  // 童趣繪本點綴：七彩彩虹、彩色熱氣球、飛揚風箏、太陽與月亮
+  function buildStorybookExtras() {
+    // 1. 🌈 橫跨群島後方的七彩大彩虹（白天/黃昏顯示，夜晚淡出）
+    rainbowGroup = new THREE.Group();
+    const rbColors = [0xef4444, 0xf97316, 0xfacc15, 0x22c55e, 0x38bdf8, 0xa855f7];
+    rbColors.forEach((hex, idx) => {
+      const arcGeo = new THREE.TorusGeometry(46 - idx * 1.15, 0.55, 8, 48, Math.PI);
+      const arcMat = new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.72 });
+      const arc = new THREE.Mesh(arcGeo, arcMat);
+      rainbowGroup.add(arc);
+    });
+    rainbowGroup.position.set(0, -1, -40);
+    scene.add(rainbowGroup);
+
+    // 2. 🎈 3 顆漂浮彩色條紋熱氣球（外圍高空輕盈飄移，不擋鏡頭與標籤）
+    const balloonConfigs = [
+      { angle: -2.4, dist: 62, y: 24, c1: 0xef4444, c2: 0xfacc15, speed: 0.0018 },
+      { angle: -1.5, dist: 66, y: 27, c1: 0xec4899, c2: 0x38bdf8, speed: 0.0015 },
+      { angle: -0.7, dist: 64, y: 23, c1: 0x22c55e, c2: 0xf97316, speed: 0.0016 }
+    ];
+    balloonConfigs.forEach((cfg, idx) => {
+      const grp = new THREE.Group();
+      grp.scale.set(0.75, 0.75, 0.75);
+      const topOrb = new THREE.Mesh(
+        new THREE.SphereGeometry(2.3, 12, 10),
+        new THREE.MeshStandardMaterial({ color: cfg.c1, flatShading: true })
+      );
+      topOrb.scale.set(1, 1.18, 1);
+      topOrb.position.y = 3.0;
+      grp.add(topOrb);
+
+      const band = new THREE.Mesh(
+        new THREE.CylinderGeometry(2.35, 2.2, 0.9, 12),
+        new THREE.MeshStandardMaterial({ color: cfg.c2, flatShading: true })
+      );
+      band.position.y = 2.8;
+      grp.add(band);
+
+      const basket = new THREE.Mesh(
+        new THREE.BoxGeometry(0.9, 0.75, 0.9),
+        new THREE.MeshStandardMaterial({ color: 0x92400e, flatShading: true })
+      );
+      basket.position.y = 0;
+      grp.add(basket);
+
+      grp.position.set(Math.cos(cfg.angle) * cfg.dist, cfg.y, Math.sin(cfg.angle) * cfg.dist);
+      grp.userData = { angle: cfg.angle, dist: cfg.dist, baseY: cfg.y, speed: cfg.speed, phase: idx * 2 };
+      scene.add(grp);
+      balloons.push(grp);
+    });
+
+    // 3. 🪁 非凡亮點島上空飛揚的 2 只彩色風箏
+    const kiteConfigs = [
+      { x: 25, y: 15.5, z: 9, color: 0xf43f5e },
+      { x: 32, y: 16.5, z: 15, color: 0x38bdf8 }
+    ];
+    kiteConfigs.forEach((kc, idx) => {
+      const kGrp = new THREE.Group();
+      const body = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.95, 0),
+        new THREE.MeshStandardMaterial({ color: kc.color, flatShading: true })
+      );
+      body.scale.set(0.8, 1.2, 0.15);
+      kGrp.add(body);
+      const tailMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+      for (let ti = 1; ti <= 3; ti++) {
+        const bow = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.18, 0.08), tailMat);
+        bow.position.set(0, -1.0 - ti * 0.55, 0);
+        kGrp.add(bow);
+      }
+      kGrp.position.set(kc.x, kc.y, kc.z);
+      kGrp.userData = { baseX: kc.x, baseY: kc.y, phase: idx * 1.7 };
+      scene.add(kGrp);
+      kites.push(kGrp);
+    });
+
+    // 4. ☀️ 暖陽公公與 🌙 彎月光球
+    sunOrb = new THREE.Mesh(
+      new THREE.SphereGeometry(5.5, 16, 16),
+      new THREE.MeshBasicMaterial({ color: 0xfef08a })
+    );
+    sunOrb.position.set(62, 58, -95);
+    scene.add(sunOrb);
+
+    moonOrb = new THREE.Mesh(
+      new THREE.SphereGeometry(4.5, 16, 16),
+      new THREE.MeshBasicMaterial({ color: 0xfef9c3 })
+    );
+    moonOrb.position.set(-56, 54, -90);
+    moonOrb.visible = false;
+    scene.add(moonOrb);
   }
 
   // 遠山森林剪影 (營造微縮場景畫框感)
@@ -978,6 +1178,9 @@ window.IslandScene = (function() {
 
     if (tod === 'night') {
       starsParticles.material.opacity = 0.95;
+      if (rainbowGroup) rainbowGroup.visible = false;
+      if (sunOrb) sunOrb.visible = false;
+      if (moonOrb) moonOrb.visible = true;
       nightLights.forEach(item => {
         if (item.mesh) {
           item.mesh.material.color.setHex(item.nightColor);
@@ -987,6 +1190,9 @@ window.IslandScene = (function() {
       });
     } else {
       starsParticles.material.opacity = 0;
+      if (rainbowGroup) rainbowGroup.visible = true;
+      if (sunOrb) sunOrb.visible = true;
+      if (moonOrb) moonOrb.visible = false;
       nightLights.forEach(item => {
         if (item.mesh) {
           item.mesh.material.color.setHex(item.dayColor);
@@ -1040,6 +1246,21 @@ window.IslandScene = (function() {
             lm.userData.lighthouse.userData.beam.rotation.y += 0.025; // 燈塔光束旋轉
           }
         }
+      });
+
+      // 2.5 熱氣球漂浮與風箏搖擺動畫
+      const nowSec = (time || performance.now()) * 0.001;
+      balloons.forEach(b => {
+        b.userData.angle += b.userData.speed;
+        b.position.x = Math.cos(b.userData.angle) * b.userData.dist;
+        b.position.z = Math.sin(b.userData.angle) * b.userData.dist;
+        b.position.y = b.userData.baseY + Math.sin(nowSec * 1.4 + b.userData.phase) * 1.2;
+        b.rotation.y += 0.004;
+      });
+      kites.forEach(k => {
+        k.position.x = k.userData.baseX + Math.sin(nowSec * 1.8 + k.userData.phase) * 1.1;
+        k.position.y = k.userData.baseY + Math.cos(nowSec * 2.2 + k.userData.phase) * 0.65;
+        k.rotation.z = Math.sin(nowSec * 2.4 + k.userData.phase) * 0.25;
       });
 
       // 3. 自動晝夜循環
