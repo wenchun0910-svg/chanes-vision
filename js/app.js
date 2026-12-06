@@ -80,6 +80,11 @@ window.IslandApp = (function() {
       } else {
         document.documentElement.setAttribute('data-theme', tid);
         themeText.textContent = themes.find(t => t.id === tid).name;
+        if (tid === 'night') {
+          window.IslandScene.setTimeOfDay('night');
+          timeIcon.textContent = '🌙';
+          timeText.textContent = '夜晚';
+        }
       }
     }
 
@@ -272,7 +277,8 @@ window.IslandApp = (function() {
   }
 
   return {
-    start
+    start,
+    syncThemeWithTime
   };
 })();
 

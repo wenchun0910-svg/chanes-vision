@@ -35,47 +35,47 @@ window.IslandScene = (function() {
     'island-05': { x: 0,   z: 32,  r: 11, name: '卓越榮譽島', title: '榮譽榜' }
   };
 
-  // 主題與時段色彩定義 (櫻花、奶霜、紫夜)
+  // 主題與時段色彩定義 (強化沙漠金沙 vs 碧海 vs 綠洲對比度)
   const THEME_SKY_COLORS = {
     day: {
-      top: 0xfffcf5,
-      bottom: 0xf5deb3,
-      fog: 0xfbf6ee,
-      sun: 0xfff5e6,
-      sunIntensity: 1.25,
-      hemiSky: 0xfff9e6,
-      hemiGround: 0xd4a373,
-      sea: 0x48cae4,
-      sand: 0xe9c46a
+      top: 0xbae6fd,
+      bottom: 0xe0f2fe,
+      fog: 0xdbeafe,
+      sun: 0xfff8e7,
+      sunIntensity: 1.35,
+      hemiSky: 0xe0f2fe,
+      hemiGround: 0x9a5b13,
+      sea: 0x0b84b8,
+      sand: 0xeab652
     },
     dusk: {
-      top: 0xfbcfe8,
-      bottom: 0xfda4af,
-      fog: 0xfdf0f2,
-      sun: 0xfb923c,
-      sunIntensity: 1.1,
+      top: 0xf472b6,
+      bottom: 0xfb7185,
+      fog: 0xf9a8d4,
+      sun: 0xff8c38,
+      sunIntensity: 1.25,
       hemiSky: 0xf472b6,
-      hemiGround: 0xb45309,
-      sea: 0x0284c7,
+      hemiGround: 0x7c2d12,
+      sea: 0x0369a1,
       sand: 0xd97706
     },
     night: {
-      top: 0x0f0b14,
-      bottom: 0x2a1f33,
-      fog: 0x2a1f33,
-      sun: 0x6366f1,
-      sunIntensity: 0.35,
-      hemiSky: 0x312e81,
+      top: 0x090612,
+      bottom: 0x1e1330,
+      fog: 0x1a102b,
+      sun: 0x818cf8,
+      sunIntensity: 0.55,
+      hemiSky: 0x4338ca,
       hemiGround: 0x1e1b4b,
-      sea: 0x0f172a,
-      sand: 0x78350f
+      sea: 0x0a1430,
+      sand: 0x854d0e
     }
   };
 
   function init(container) {
     // 1. 初始化 Scene
     scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(THEME_SKY_COLORS.day.fog, 0.007);
+    scene.fog = new THREE.FogExp2(THEME_SKY_COLORS.day.fog, 0.0024);
 
     // 2. 初始化 Camera
     const aspect = window.innerWidth / window.innerHeight;
@@ -260,8 +260,8 @@ window.IslandScene = (function() {
     islandGeo.computeVertexNormals();
 
     const sandMat = new THREE.MeshStandardMaterial({
-      color: 0xecd599, // 金黃沙漠色
-      roughness: 0.85,
+      color: 0xeab652, // 飽滿金黃沙漠色，與碧海形成鮮明對比
+      roughness: 0.82,
       metalness: 0.05,
       flatShading: true
     });
@@ -290,11 +290,11 @@ window.IslandScene = (function() {
     const oasisGeo = new THREE.CircleGeometry(oasisRadius, 18);
     oasisGeo.rotateX(-Math.PI / 2);
     const oasisMat = new THREE.MeshStandardMaterial({
-      color: 0x06b6d4, // 藍綠水色
-      roughness: 0.1,
-      metalness: 0.3,
+      color: 0x0284c7, // 鮮明藍綠綠洲水色
+      roughness: 0.12,
+      metalness: 0.25,
       transparent: true,
-      opacity: 0.9
+      opacity: 0.94
     });
     const oasis = new THREE.Mesh(oasisGeo, oasisMat);
     oasis.position.set(-radius * 0.25, 4.75, radius * 0.2);
@@ -348,7 +348,7 @@ window.IslandScene = (function() {
     }
 
     // 樹冠葉子 (6片大葉低多邊形)
-    const leafMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.6, flatShading: true, side: THREE.DoubleSide });
+    const leafMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.55, flatShading: true, side: THREE.DoubleSide });
     for (let a = 0; a < 6; a++) {
       const leafGeo = new THREE.ConeGeometry(0.6, 2.4, 4);
       leafGeo.rotateZ(Math.PI / 2.8);
@@ -427,7 +427,7 @@ window.IslandScene = (function() {
 
     const roofGeo = new THREE.ConeGeometry(2.2, 1.4, 4);
     roofGeo.rotateY(Math.PI / 4);
-    const roofMat = new THREE.MeshStandardMaterial({ color: 0xc0567a, flatShading: true });
+    const roofMat = new THREE.MeshStandardMaterial({ color: 0xa82c58, flatShading: true });
     const roof = new THREE.Mesh(roofGeo, roofMat);
     roof.position.y = 2.7;
     roof.castShadow = true;

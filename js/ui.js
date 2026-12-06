@@ -147,16 +147,16 @@ window.IslandUI = (function() {
       `).join('');
 
       body.innerHTML = `
-        <p style="font-size: 13.5px; line-height: 1.6; color: var(--muted);">${center.description}</p>
+        <p style="font-size: 14px; line-height: 1.65; color: var(--muted);">${center.description}</p>
         <div>
-          <h4 style="font-size: 14px; margin-bottom: 8px; color: var(--primary);">📊 全校即時指標</h4>
+          <h4 style="font-size: 15px; margin-bottom: 8px; color: var(--primary-text);">📊 全校即時指標</h4>
           <div class="stats-grid">${statsHtml}</div>
         </div>
         <div>
-          <h4 style="font-size: 14px; margin-bottom: 8px; color: var(--primary);">🎯 四大核心願景</h4>
+          <h4 style="font-size: 15px; margin-bottom: 8px; color: var(--primary-text);">🎯 四大核心願景</h4>
           <div class="vision-list">${visionsHtml}</div>
         </div>
-        <div style="font-size: 11px; color: var(--muted); text-align: right;">最後更新時間：${center.lastUpdate}</div>
+        <div style="font-size: 12px; color: var(--muted); text-align: right;">最後更新時間：${center.lastUpdate}</div>
         <a href="https://chanes.tc.edu.tw/" target="_blank" rel="noopener noreferrer" class="link-btn-block">
           🌐 瀏覽長安國小官方網站 ↗
         </a>
@@ -178,16 +178,16 @@ window.IslandUI = (function() {
       let pointsHtml = (island.points || []).map(p => `<li>${p}</li>`).join('');
 
       body.innerHTML = `
-        <p style="font-size: 14px; line-height: 1.6; font-weight: 500;">${island.intro}</p>
-        ${statsHtml ? `<div><h4 style="font-size: 14px; margin-bottom: 8px; color: var(--primary);">📈 重點數據</h4><div class="stats-grid">${statsHtml}</div></div>` : ''}
+        <p style="font-size: 14.5px; line-height: 1.65; font-weight: 600; color: var(--ink);">${island.intro}</p>
+        ${statsHtml ? `<div><h4 style="font-size: 15px; margin-bottom: 8px; color: var(--primary-text);">📈 重點數據</h4><div class="stats-grid">${statsHtml}</div></div>` : ''}
         <div>
-          <h4 style="font-size: 14px; margin-bottom: 8px; color: var(--primary);">✦ 內容亮點與指標</h4>
+          <h4 style="font-size: 15px; margin-bottom: 8px; color: var(--primary-text);">✦ 內容亮點與指標</h4>
           <ul class="points-list">${pointsHtml}</ul>
         </div>
         <div style="border-top: 1px dashed var(--line); padding-top: 12px;">
-          <p style="font-size: 12px; color: var(--muted); margin-bottom: 10px;">
+          <p style="font-size: 12.5px; color: var(--muted); margin-bottom: 10px;">
             📌 ${island.extraLabel || '資料來源'}：<br>
-            <a href="${island.extra || island.link}" target="_blank" rel="noopener noreferrer" style="color: var(--primary); word-break: break-all;">
+            <a href="${island.extra || island.link}" target="_blank" rel="noopener noreferrer" style="color: var(--primary-text); font-weight: 600; word-break: break-all;">
               ${island.extra || island.link}
             </a>
           </p>
@@ -370,12 +370,12 @@ window.IslandUI = (function() {
     title.textContent = '📋 群島地點導覽清單';
 
     let islandsHtml = content.islands.map(i => `
-      <div style="border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: var(--surface);">
+      <div style="border: 1.5px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: var(--surface-card);">
         <div style="display: flex; justify-content: space-between; align-items: center;">
-          <h4 style="font-family: var(--font-title); color: var(--primary);">${i.name}</h4>
-          <span style="font-size: 11px; background: var(--accent); color: #fff; padding: 2px 8px; border-radius: 10px;">${i.group || '校園頻道'}</span>
+          <h4 style="font-family: var(--font-title); color: var(--primary-text);">${i.name}</h4>
+          <span style="font-size: 11px; background: var(--badge-bg); color: var(--badge-ink); font-weight: 700; padding: 2px 8px; border-radius: 10px;">${i.group || '校園頻道'}</span>
         </div>
-        <p style="font-size: 13px; margin: 6px 0; color: var(--ink);">${i.intro}</p>
+        <p style="font-size: 13.5px; margin: 6px 0; color: var(--ink);">${i.intro}</p>
         <button class="bubble-btn" style="margin-top: 4px;" onclick="IslandUI.openIslandDrawer('${i.id}'); document.getElementById('main-modal').classList.remove('open');">
           🔍 前往該島
         </button>
@@ -383,9 +383,9 @@ window.IslandUI = (function() {
     `).join('');
 
     body.innerHTML = `
-      <div style="border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: var(--primary-light);">
-        <h4 style="font-family: var(--font-title); color: var(--primary);">長安願景島（中央即時總看板）</h4>
-        <p style="font-size: 13px; margin: 4px 0;">全校 32 班、752 位學生，四大面向核心指標匯聚中心。</p>
+      <div style="border: 1.5px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: var(--primary-light);">
+        <h4 style="font-family: var(--font-title); color: var(--primary-text);">長安願景島（中央即時總看板）</h4>
+        <p style="font-size: 13.5px; margin: 4px 0; color: var(--ink);">全校 32 班、755 位學生，四大面向核心指標匯聚中心。</p>
         <button class="bubble-btn" style="margin-top: 4px;" onclick="IslandUI.openIslandDrawer('center'); document.getElementById('main-modal').classList.remove('open');">
           🔍 前往中央島
         </button>
@@ -439,10 +439,10 @@ window.IslandUI = (function() {
       `).join('');
 
       body.innerHTML = `
-        <div style="font-size: 12px; color: var(--accent); font-weight: bold; margin-bottom: 6px;">第 ${currentQ + 1} 題 / 共 ${quizList.length} 題</div>
-        <h4 style="font-size: 15px; margin-bottom: 12px; line-height: 1.5;">${q.question}</h4>
+        <div style="font-size: 12.5px; color: var(--accent-text); font-weight: bold; margin-bottom: 6px;">第 ${currentQ + 1} 題 / 共 ${quizList.length} 題</div>
+        <h4 style="font-size: 15px; margin-bottom: 12px; line-height: 1.5; color: var(--ink);">${q.question}</h4>
         <div id="quiz-opts">${optHtml}</div>
-        <div style="font-size: 11px; color: var(--muted); margin-top: 8px;">💡 提示：${q.hint}</div>
+        <div style="font-size: 12px; color: var(--muted); margin-top: 8px;">💡 提示：${q.hint}</div>
       `;
 
       body.querySelectorAll('#quiz-opts button').forEach(btn => {
@@ -499,9 +499,9 @@ window.IslandUI = (function() {
 
       if (matched) {
         qResult.innerHTML = `
-          <div style="font-weight: bold; color: var(--primary); margin-bottom: 6px;">🐛 小安回答您：</div>
-          <div>${matched.answer}</div>
-          <div style="font-size: 11px; color: var(--muted); margin-top: 8px;">出處：${matched.source}</div>
+          <div style="font-weight: bold; color: var(--primary-text); margin-bottom: 6px;">🐛 小安回答您：</div>
+          <div style="color: var(--ink);">${matched.answer}</div>
+          <div style="font-size: 12px; color: var(--muted); margin-top: 8px;">出處：${matched.source}</div>
         `;
       } else {
         qResult.innerHTML = `
@@ -544,7 +544,7 @@ window.IslandUI = (function() {
       <div style="text-align: center; margin-bottom: 12px;">
         <div style="background: var(--surface); border: 2px dashed var(--line); border-radius: 16px; padding: 20px;">
           <div style="font-size: 36px; margin-bottom: 8px;">🧭 🏫 🌿</div>
-          <p style="font-weight: bold; color: var(--primary);">臺中市西屯區長安國小 校園方位配置</p>
+          <p style="font-weight: bold; color: var(--primary-text);">臺中市西屯區長安國小 校園方位配置</p>
           <p style="font-size: 13px; color: var(--muted); margin-top: 4px;">
             校門朝南（毛毛蟲藝術），中庭為生態水池與大蝴蝶教室，後側為行政大樓與運動操場。
           </p>
@@ -631,6 +631,13 @@ window.IslandUI = (function() {
     // 許願按鈕觸發整陣流星雨
     window.triggerMeteorShower = function() {
       window.IslandScene.setTimeOfDay('night');
+      if (window.IslandApp && window.IslandApp.syncThemeWithTime) {
+        window.IslandApp.syncThemeWithTime();
+      }
+      const timeIcon = document.getElementById('time-btn-icon');
+      const timeText = document.getElementById('time-btn-text');
+      if (timeIcon) timeIcon.textContent = '🌙';
+      if (timeText) timeText.textContent = '夜晚';
       showToast('🌠 流星雨來了！對著長安願景星空許個願吧！');
       for (let i = 0; i < 15; i++) {
         setTimeout(spawnMeteor, i * 150);
