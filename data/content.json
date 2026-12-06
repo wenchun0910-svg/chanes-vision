@@ -115,6 +115,23 @@
       "extra": "https://sites.google.com/mail.chanes.tc.edu.tw/panda/",
       "extraLabel": "非凡亮點專區",
       "link": "https://sites.google.com/mail.chanes.tc.edu.tw/panda/",
+      "links": [
+        {
+          "icon": "🐦",
+          "label": "靜觀自得～野鳥生態 3D 互動演講導覽地圖",
+          "url": "https://chanesbird.netlify.app/"
+        },
+        {
+          "icon": "📜",
+          "label": "長安小詩人・唐風庭園 3D 互動演講導覽地圖",
+          "url": "https://chanes715-love.github.io/chanespoem/"
+        },
+        {
+          "icon": "✨",
+          "label": "臺中市長安國小-追光者",
+          "url": "https://sites.google.com/mail.chanes.tc.edu.tw/panda/"
+        }
+      ],
       "stats": [
         { "label": "特色主題", "value": "7 大面向" },
         { "label": "閱讀晨讀", "value": "每日 10 分鐘" },

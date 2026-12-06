@@ -195,6 +195,18 @@ window.IslandUI = (function() {
         `;
       }
 
+      const linksHtml = (island.links && island.links.length > 0)
+        ? island.links.map(lk => `
+            <a href="${lk.url}" target="_blank" rel="noopener noreferrer" class="link-btn-block" style="text-align: center; line-height: 1.4;">
+              ${lk.icon || '🚀'} ${lk.label} ↗
+            </a>
+          `).join('')
+        : `
+            <a href="${island.link || island.extra}" target="_blank" rel="noopener noreferrer" class="link-btn-block">
+              🚀 前往 ${island.name} 專屬頁面 ↗
+            </a>
+          `;
+
       body.innerHTML = `
         <p style="font-size: 14.5px; line-height: 1.65; font-weight: 600; color: var(--ink);">${island.intro}</p>
         ${enrollmentTeaserHtml}
@@ -203,10 +215,8 @@ window.IslandUI = (function() {
           <h4 style="font-size: 15px; margin-bottom: 8px; color: var(--primary-text);">✦ 內容亮點與指標</h4>
           <ul class="points-list">${pointsHtml}</ul>
         </div>
-        <div style="border-top: 1px dashed var(--line); padding-top: 14px;">
-          <a href="${island.link || island.extra}" target="_blank" rel="noopener noreferrer" class="link-btn-block">
-            🚀 前往 ${island.name} 專屬頁面 ↗
-          </a>
+        <div style="border-top: 1px dashed var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 10px;">
+          ${linksHtml}
         </div>
       `;
 
