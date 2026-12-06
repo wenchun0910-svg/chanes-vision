@@ -848,17 +848,88 @@ window.IslandUI = (function() {
     }
     renderMeteors();
 
-    // 許願按鈕觸發整陣流星雨
-    window.triggerMeteorShower = function() {
-      window.IslandScene.setTimeOfDay('night');
+    // 許願按鈕：切換至星空流星雨，並支援再按一次回到原來的畫面
+    let wishReturnState = null;
+
+    function updateWishButtonUI(inWishMode) {
+      const btn = document.getElementById('wish-btn');
+      const icon = document.getElementById('wish-btn-icon');
+      const text = document.getElementById('wish-btn-text');
+      if (!btn) return;
+      if (inWishMode) {
+        btn.classList.add('active');
+        btn.setAttribute('aria-label', '回到許願前的畫面');
+        btn.setAttribute('title', '點擊回到原本的天色與畫面');
+        if (icon) icon.textContent = '↩️';
+        if (text) text.textContent = '回原畫面';
+      } else {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-label', '許願叫出流星雨');
+        btn.setAttribute('title', '許願：召喚星空流星雨（再點一次可回到原畫面）');
+        if (icon) icon.textContent = '🌠';
+        if (text) text.textContent = '許願';
+      }
+    }
+
+    window.clearWishReturnState = function() {
+      wishReturnState = null;
+      updateWishButtonUI(false);
+    };
+
+    window.restoreFromWish = function() {
+      if (!wishReturnState) return false;
+      const prev = wishReturnState;
+      wishReturnState = null;
+      updateWishButtonUI(false);
+
+      window.IslandScene.setTimeOfDay(prev.tod);
+      if (prev.dataTheme) {
+        document.documentElement.setAttribute('data-theme', prev.dataTheme);
+      }
       if (window.IslandApp && window.IslandApp.syncThemeWithTime) {
         window.IslandApp.syncThemeWithTime();
       }
       const timeIcon = document.getElementById('time-btn-icon');
       const timeText = document.getElementById('time-btn-text');
+      if (timeIcon && prev.timeIcon) timeIcon.textContent = prev.timeIcon;
+      if (timeText && prev.timeText) timeText.textContent = prev.timeText;
+      meteors = [];
+      showToast('☀️ 已回到原來的畫面！');
+      return true;
+    };
+
+    window.triggerMeteorShower = function() {
+      // 如果正在許願模式中，點擊即返回原來畫面
+      if (wishReturnState) {
+        window.restoreFromWish();
+        return;
+      }
+
+      const currentTod = window.IslandScene.getTimeOfDay();
+      const timeIcon = document.getElementById('time-btn-icon');
+      const timeText = document.getElementById('time-btn-text');
+
+      if (currentTod !== 'night') {
+        wishReturnState = {
+          tod: currentTod,
+          dataTheme: document.documentElement.getAttribute('data-theme'),
+          timeIcon: timeIcon ? timeIcon.textContent : '☀️',
+          timeText: timeText ? timeText.textContent : '白天'
+        };
+        updateWishButtonUI(true);
+      }
+
+      window.IslandScene.setAutoCycle(false);
+      window.IslandScene.setTimeOfDay('night');
+      if (window.IslandApp && window.IslandApp.syncThemeWithTime) {
+        window.IslandApp.syncThemeWithTime();
+      }
       if (timeIcon) timeIcon.textContent = '🌙';
       if (timeText) timeText.textContent = '夜晚';
-      showToast('🌠 流星雨來了！對著長安願景星空許個願吧！');
+
+      showToast(wishReturnState
+        ? '🌠 流星雨來了！許個願吧（再點「↩️ 回原畫面」或按 Esc 可返回）'
+        : '🌠 流星雨來了！對著長安願景星空許個願吧！');
       for (let i = 0; i < 15; i++) {
         setTimeout(spawnMeteor, i * 150);
       }
@@ -955,32 +1026,18 @@ window.IslandUI = (function() {
     window.IslandScene.flyToOverview();
   }
 
-  // 提示訊息小彈窗 Toast
+  // 提示訊息小彈窗 Toast（單一顯示不重疊、不遮擋上方按鈕）
   function showToast(msg) {
+    document.querySelectorAll('.island-toast').forEach(el => el.remove());
     const toast = document.createElement('div');
-    toast.style.cssText = `
-      position: fixed;
-      top: 80px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--surface-solid);
-      border: 1.5px solid var(--accent);
-      color: var(--ink);
-      padding: 10px 18px;
-      border-radius: 20px;
-      box-shadow: var(--shadow-lg);
-      font-size: 13.5px;
-      font-weight: 600;
-      z-index: 200;
-      animation: popIn 0.3s ease;
-    `;
+    toast.className = 'island-toast';
     toast.textContent = msg;
     document.body.appendChild(toast);
     setTimeout(() => {
       toast.style.opacity = '0';
-      toast.style.transition = 'opacity 0.5s';
-      setTimeout(() => toast.remove(), 500);
-    }, 3200);
+      toast.style.transition = 'opacity 0.4s';
+      setTimeout(() => toast.remove(), 400);
+    }, 3000);
   }
 
   // 綁定所有點擊與操作監聽
@@ -996,11 +1053,24 @@ window.IslandUI = (function() {
     // 鍵盤 Esc
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        const mainModal = document.getElementById('main-modal');
+        const introModal = document.getElementById('intro-modal');
+        const drawer = document.getElementById('drawer-panel');
+        const hadOverlay = isWalking
+          || (drawer && drawer.classList.contains('open'))
+          || !!activeDialogue
+          || (mainModal && mainModal.classList.contains('open'))
+          || (introModal && introModal.classList.contains('open'));
+
         if (isWalking) exitWalkMode();
         closeIslandDrawer();
         closeActiveBubble();
-        document.getElementById('main-modal').classList.remove('open');
-        document.getElementById('intro-modal').classList.remove('open');
+        if (mainModal) mainModal.classList.remove('open');
+        if (introModal) introModal.classList.remove('open');
+
+        if (!hadOverlay && window.restoreFromWish) {
+          window.restoreFromWish();
+        }
       }
       // 漫遊鍵盤
       if (isWalking) {
@@ -1063,8 +1133,8 @@ window.IslandUI = (function() {
       window.IslandScene.flyToOverview();
     });
 
-    const dockEnroll = document.getElementById('dock-enrollment');
-    if (dockEnroll) dockEnroll.addEventListener('click', openEnrollmentModal);
+    const topEnroll = document.getElementById('top-enrollment-btn');
+    if (topEnroll) topEnroll.addEventListener('click', openEnrollmentModal);
     document.getElementById('dock-list').addEventListener('click', openListModal);
     document.getElementById('dock-bag').addEventListener('click', openBackpackModal);
     document.getElementById('dock-quiz').addEventListener('click', openQuizModal);

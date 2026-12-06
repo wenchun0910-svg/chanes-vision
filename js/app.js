@@ -106,10 +106,19 @@ window.IslandApp = (function() {
 
     let timeIdx = 0;
     timeBtn.addEventListener('click', () => {
+      const currentTod = window.IslandScene.getTimeOfDay();
+      if (times[timeIdx].id !== 'auto') {
+        const syncedIdx = times.findIndex(item => item.id === currentTod);
+        if (syncedIdx !== -1) timeIdx = syncedIdx;
+      }
       timeIdx = (timeIdx + 1) % times.length;
       const t = times[timeIdx];
       timeIcon.textContent = t.icon;
       timeText.textContent = t.name;
+
+      if (window.clearWishReturnState) {
+        window.clearWishReturnState();
+      }
 
       if (t.id === 'auto') {
         window.IslandScene.setAutoCycle(true);

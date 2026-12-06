@@ -395,6 +395,100 @@ body {
   border-color: var(--primary);
 }
 
+.btn-pill.btn-icon {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  gap: 0;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+  font-size: 16px;
+}
+
+/* 畫面上方明顯位置：新生入學專屬醒目按鈕 */
+.top-enrollment-wrap {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  pointer-events: none;
+}
+
+.top-enrollment-btn {
+  pointer-events: auto;
+  min-height: 46px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: linear-gradient(135deg, #c2410c, #d97706);
+  color: #ffffff;
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(180, 83, 9, 0.42), 0 0 0 3px rgba(245, 158, 11, 0.28);
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.top-enrollment-btn:hover {
+  background: linear-gradient(135deg, #9a3412, #b45309);
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 12px 28px rgba(154, 52, 18, 0.52), 0 0 0 4px rgba(245, 158, 11, 0.4);
+}
+
+html[data-theme="night"] .top-enrollment-btn {
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  color: #1b1326;
+  border-color: #fef3c7;
+  box-shadow: 0 8px 24px rgba(251, 191, 36, 0.42), 0 0 0 3px rgba(251, 191, 36, 0.25);
+}
+
+html[data-theme="night"] .top-enrollment-btn:hover {
+  background: linear-gradient(135deg, #fbbf24, #fde68a);
+}
+
+@media (max-width: 1260px) {
+  .top-enrollment-wrap {
+    top: 70px;
+  }
+}
+
+/* 提示訊息 Toast */
+.island-toast {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface-solid);
+  border: 1.5px solid var(--accent);
+  color: var(--ink);
+  padding: 9px 18px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+  font-size: 13.5px;
+  font-weight: 600;
+  z-index: 200;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+  animation: popIn 0.25s ease;
+}
+
+@media (max-width: 1260px) {
+  .island-toast {
+    top: 126px;
+  }
+}
+
 /* 右側功能懸浮面板 (羅盤 / 時鐘 / 快捷操作) */
 .right-hud {
   position: absolute;
@@ -402,6 +496,7 @@ body {
   right: 20px;
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
   gap: 10px;
   z-index: 10;
   pointer-events: none;
@@ -1236,33 +1331,71 @@ html[data-theme="night"] .enroll-table tbody tr:nth-child(even) {
     top: 8px;
     left: 6px;
     right: 6px;
+    gap: 4px;
     max-width: calc(100vw - 12px);
   }
   .brand-container {
-    padding: 4px 8px;
-    max-width: 130px;
-    gap: 6px;
+    padding: 4px 7px;
+    max-width: 112px;
+    gap: 5px;
   }
   .brand-info h1 {
-    font-size: 13px;
+    font-size: 12.5px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .brand-mascot {
-    width: 28px;
-    height: 28px;
-    font-size: 16px;
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
+    flex-shrink: 0;
   }
   .top-actions {
-    max-width: calc(100vw - 142px);
+    gap: 3px;
+    max-width: calc(100vw - 120px);
     overflow-x: auto;
     overflow-y: hidden;
   }
+  .top-actions .btn-pill,
+  .top-actions .btn-pill.btn-icon {
+    width: 33px;
+    height: 33px;
+    min-width: 33px;
+    min-height: 33px;
+    padding: 0;
+    justify-content: center;
+    font-size: 14px;
+  }
   .btn-pill {
-    padding: 4px 8px;
+    padding: 4px 10px;
     min-height: 36px;
     min-width: 36px;
+  }
+  .btn-pill.btn-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0;
+    font-size: 14px;
+  }
+  .top-enrollment-wrap {
+    top: 50px;
+  }
+  .top-enrollment-btn {
+    min-height: 38px;
+    padding: 6px 16px;
+    font-size: 14px;
+  }
+  .island-toast {
+    top: 98px;
+    font-size: 12.5px;
+    padding: 7px 14px;
+  }
+  .right-hud {
+    top: 98px;
+    right: 8px;
   }
   .btn-pill span.btn-text {
     display: none;

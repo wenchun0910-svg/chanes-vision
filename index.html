@@ -62,16 +62,28 @@
       </button>
 
       <!-- 背景音樂 -->
-      <button class="btn-pill" id="music-btn" aria-label="背景音樂開關" title="播放/暫停背景音樂">
+      <button class="btn-pill btn-icon" id="music-btn" aria-label="背景音樂開關" title="播放/暫停背景音樂">
         <span id="music-icon">🔇</span>
       </button>
 
       <!-- 減少動態 -->
-      <button class="btn-pill" id="motion-btn" aria-label="減少動態切換" title="暫停/開啟微動畫">
+      <button class="btn-pill btn-icon" id="motion-btn" aria-label="減少動態切換" title="暫停/開啟微動畫">
         <span id="motion-icon">🌀</span>
+      </button>
+
+      <!-- 重播開場運鏡（右上角無空白圖示鈕） -->
+      <button class="btn-pill btn-icon" id="replay-btn" aria-label="重播開場運鏡" title="重播開場平順飛近動畫">
+        <span>🎬</span>
       </button>
     </div>
   </header>
+
+  <!-- 畫面上方明顯位置：116 學年度新生入學入口 -->
+  <div class="top-enrollment-wrap">
+    <button class="top-enrollment-btn" id="top-enrollment-btn" aria-label="116學年度新生入學指南" title="查看 116 學年度新生入學登記與學區表">
+      <span>🎓</span><span>新生入學</span>
+    </button>
+  </div>
 
   <!-- 右側 HUD (羅盤、時鐘、許願流星) -->
   <aside class="right-hud">
@@ -83,12 +95,8 @@
       <span>⏱️</span><span id="clock-text">白天 12:00</span>
     </div>
 
-    <button class="btn-pill" id="wish-btn" aria-label="許願叫出流星雨" title="許願：召喚星空流星雨">
-      <span>🌠</span><span class="btn-text">許願</span>
-    </button>
-
-    <button class="btn-pill" id="replay-btn" aria-label="重播開場運鏡" title="重播開場平順飛近動畫">
-      <span>🎬</span>
+    <button class="btn-pill" id="wish-btn" aria-label="許願叫出流星雨" title="許願：召喚星空流星雨（再點一次可回到原畫面）">
+      <span id="wish-btn-icon">🌠</span><span id="wish-btn-text">許願</span>
     </button>
   </aside>
 
@@ -96,9 +104,6 @@
   <nav class="bottom-dock" aria-label="快捷功能列">
     <button class="dock-btn active" id="dock-home" aria-label="回到群島全景">
       <span>🏰</span><span class="btn-text">群島全景</span>
-    </button>
-    <button class="dock-btn dock-btn-featured" id="dock-enrollment" aria-label="116學年度新生入學指南" title="116學年度新生入學登記與學區表">
-      <span>🎓</span><span class="btn-text">新生入學</span>
     </button>
     <button class="dock-btn" id="dock-list" aria-label="地點清單">
       <span>📋</span><span class="btn-text">地點清單</span>
