@@ -435,14 +435,14 @@ html[data-theme="night"] .island-label:nth-of-type(6) .badge { background: #ffd1
   font-size: 16px;
 }
 
-/* 畫面上方明顯位置：新生入學專屬醒目按鈕 */
+/* 畫面上方明顯位置：靠左配置（接在標題列右側），完全不與右側按鈕重疊 */
 .top-enrollment-wrap {
-  position: absolute;
-  top: 16px;
-  left: 50%;
-  transform: translateX(-50%);
+  position: static;
+  margin-left: 16px;
+  margin-right: auto;
   z-index: 12;
   pointer-events: none;
+  flex-shrink: 0;
 }
 
 .top-enrollment-btn {
@@ -489,9 +489,12 @@ html[data-theme="night"] .top-enrollment-btn:hover {
   background: linear-gradient(135deg, #fde047, #fef08a);
 }
 
-@media (max-width: 1260px) {
+@media (max-width: 1180px) {
   .top-enrollment-wrap {
-    top: 70px;
+    position: fixed;
+    top: 86px;
+    left: 20px;
+    margin: 0;
   }
 }
 
@@ -515,9 +518,9 @@ html[data-theme="night"] .top-enrollment-btn:hover {
   animation: popIn 0.25s ease;
 }
 
-@media (max-width: 1260px) {
+@media (max-width: 1180px) {
   .island-toast {
-    top: 126px;
+    top: 128px;
   }
 }
 
@@ -1432,12 +1435,15 @@ html[data-theme="night"] .enroll-table tbody tr:nth-child(even) {
     font-size: 14px;
   }
   .top-enrollment-wrap {
-    top: 50px;
+    position: fixed;
+    top: 52px;
+    left: 10px;
+    margin: 0;
   }
   .top-enrollment-btn {
     min-height: 38px;
-    padding: 6px 16px;
-    font-size: 14px;
+    padding: 6px 14px;
+    font-size: 13.5px;
   }
   .island-toast {
     top: 98px;
