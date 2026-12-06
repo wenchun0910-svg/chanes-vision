@@ -177,8 +177,27 @@ window.IslandUI = (function() {
 
       let pointsHtml = (island.points || []).map(p => `<li>${p}</li>`).join('');
 
+      let enrollmentTeaserHtml = '';
+      if (islandId === 'island-01' && content.enrollment) {
+        enrollmentTeaserHtml = `
+          <div class="enroll-drawer-card">
+            <h4>🎒 116 學年度新生入學＆學區資訊</h4>
+            <p>
+              • 通知單寄發：<b>3/9 ～ 3/17</b><br>
+              • 到校登記：<b>116 年 3/27（六）上午 9:00 ～ 11:00</b><br>
+              • 全市線上報到：<b>4/4 ～ 4/10</b><br>
+              • 學區：逢福里、惠來里、何仁里、大河里（專線 04-23157600 轉 712）
+            </p>
+            <button type="button" class="link-btn-block" id="drawer-open-enroll-btn" style="border: none; cursor: pointer;">
+              📋 查看完整新生入學＆學區檢核表
+            </button>
+          </div>
+        `;
+      }
+
       body.innerHTML = `
         <p style="font-size: 14.5px; line-height: 1.65; font-weight: 600; color: var(--ink);">${island.intro}</p>
+        ${enrollmentTeaserHtml}
         ${statsHtml ? `<div><h4 style="font-size: 15px; margin-bottom: 8px; color: var(--primary-text);">📈 重點數據</h4><div class="stats-grid">${statsHtml}</div></div>` : ''}
         <div>
           <h4 style="font-size: 15px; margin-bottom: 8px; color: var(--primary-text);">✦ 內容亮點與指標</h4>
@@ -196,6 +215,13 @@ window.IslandUI = (function() {
           </a>
         </div>
       `;
+
+      const openEnrollBtn = document.getElementById('drawer-open-enroll-btn');
+      if (openEnrollBtn) {
+        openEnrollBtn.addEventListener('click', () => {
+          openEnrollmentModal();
+        });
+      }
     }
 
     drawer.classList.add('open');
@@ -326,6 +352,8 @@ window.IslandUI = (function() {
   // 6. 背包彈跳視窗
   function openBackpackModal() {
     const modal = document.getElementById('main-modal');
+    const modalContent = modal.querySelector('.modal-content');
+    if (modalContent) modalContent.classList.remove('wide');
     const title = document.getElementById('modal-title');
     const body = document.getElementById('modal-body');
 
@@ -361,9 +389,193 @@ window.IslandUI = (function() {
     modal.classList.add('open');
   }
 
+  // 6.5 116 學年度新生入學與學區指南彈跳視窗
+  function openEnrollmentModal() {
+    const enroll = content && content.enrollment;
+    if (!enroll) return;
+
+    const modal = document.getElementById('main-modal');
+    const modalContent = modal.querySelector('.modal-content');
+    if (modalContent) modalContent.classList.add('wide');
+    const title = document.getElementById('modal-title');
+    const body = document.getElementById('modal-body');
+
+    title.textContent = enroll.title;
+
+    let checkedMap = {};
+    try {
+      const saved = localStorage.getItem('chanes_enroll_checks');
+      if (saved) checkedMap = JSON.parse(saved);
+    } catch (e) {}
+
+    function saveChecks() {
+      try {
+        localStorage.setItem('chanes_enroll_checks', JSON.stringify(checkedMap));
+      } catch (e) {}
+    }
+
+    const scheduleRows = enroll.schedule.map(row => `
+      <tr class="${row.highlight ? 'enroll-highlight' : ''}">
+        <td style="text-align: center; font-weight: 700;">${row.step}</td>
+        <td><b>${row.item}</b></td>
+        <td class="enroll-date-strong">${row.date}</td>
+        <td>
+          ${row.note}
+          ${row.url ? `<br><a href="${row.url}" target="_blank" rel="noopener noreferrer" style="color: var(--primary-text); font-weight: 700; word-break: break-all;">${row.url} ↗</a>` : ''}
+        </td>
+      </tr>
+    `).join('');
+
+    const checklistRows = enroll.checklist.map((item, idx) => {
+      const isChecked = !!checkedMap[item.id];
+      return `
+        <tr class="enroll-check-row ${isChecked ? 'checked' : ''}" data-check-id="${item.id}">
+          <td style="text-align: center;">
+            <input type="checkbox" class="enroll-checkbox" aria-label="勾選 ${item.item}" ${isChecked ? 'checked' : ''}>
+          </td>
+          <td><b>${idx + 1}. ${item.item}</b></td>
+          <td>${item.note}</td>
+          <td style="text-align: center;">
+            <span class="enroll-pill ${item.required ? 'required' : 'optional'}">${item.required ? '必備' : '依需求'}</span>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    const districtRows = enroll.districts.map(d => `
+      <tr>
+        <td><span class="enroll-village">${d.village}</span></td>
+        <td style="font-weight: 600;">${d.neighborhoods}</td>
+      </tr>
+    `).join('');
+
+    const checkedCount = enroll.checklist.filter(item => !!checkedMap[item.id]).length;
+
+    body.innerHTML = `
+      <div class="enroll-banner">
+        <div class="enroll-banner-title">${enroll.subtitle}</div>
+        <div class="enroll-banner-sub">所有資訊整理自長安國小 116 學年度新生入學登記活動與學區公告，歡迎家長直接核對準備！</div>
+      </div>
+
+      <div class="enroll-section">
+        <h4 class="enroll-section-title">📅 一、重要入學時程表</h4>
+        <div class="enroll-table-wrap">
+          <table class="enroll-table">
+            <thead>
+              <tr>
+                <th style="width: 52px; text-align: center;">階段</th>
+                <th>項目</th>
+                <th>日期與時間</th>
+                <th>備註／網址</th>
+              </tr>
+            </thead>
+            <tbody>${scheduleRows}</tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="enroll-section">
+        <h4 class="enroll-section-title">
+          <span>✅ 二、到校登記應帶物品檢核表</span>
+          <span class="enroll-progress" id="enroll-progress-badge">已準備 ${checkedCount} / ${enroll.checklist.length}</span>
+        </h4>
+        <p class="enroll-note">📌 ${enroll.checklistNote}</p>
+        <div class="enroll-table-wrap">
+          <table class="enroll-table">
+            <thead>
+              <tr>
+                <th style="width: 48px; text-align: center;">核對</th>
+                <th>應帶物品</th>
+                <th>備註說明</th>
+                <th style="width: 76px; text-align: center;">類型</th>
+              </tr>
+            </thead>
+            <tbody>${checklistRows}</tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="enroll-section">
+        <h4 class="enroll-section-title">🗺️ 三、臺中市西屯區長安國小學區表</h4>
+        <p class="enroll-note">📌 ${enroll.districtNote}</p>
+        <div class="enroll-table-wrap">
+          <table class="enroll-table">
+            <thead>
+              <tr>
+                <th style="width: 110px;">里別</th>
+                <th>學區涵蓋鄰別</th>
+              </tr>
+            </thead>
+            <tbody>${districtRows}</tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="enroll-section" style="margin-bottom: 4px;">
+        <h4 class="enroll-section-title">📞 四、招生諮詢與聯絡資訊</h4>
+        <div class="enroll-table-wrap">
+          <table class="enroll-table">
+            <tbody>
+              <tr>
+                <td style="width: 120px; font-weight: 700;">校址</td>
+                <td>${enroll.contact.address}</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700;">招生專線</td>
+                <td><b>${enroll.contact.phone}</b>（教務處）</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700;">學校官網</td>
+                <td><a href="${enroll.contact.website}" target="_blank" rel="noopener noreferrer" style="color: var(--primary-text); font-weight: 700;">${enroll.contact.website} ↗</a></td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700;">全市線上報到</td>
+                <td><a href="${enroll.contact.onlineRegistration}" target="_blank" rel="noopener noreferrer" style="color: var(--primary-text); font-weight: 700;">${enroll.contact.onlineRegistration} ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="enroll-actions">
+          <a href="${enroll.contact.onlineRegistration}" target="_blank" rel="noopener noreferrer" class="link-btn-block">
+            💻 前往全市新生線上報到 ↗
+          </a>
+          <a href="${enroll.contact.website}" target="_blank" rel="noopener noreferrer" class="link-btn-block">
+            🌐 瀏覽長安國小校網 ↗
+          </a>
+        </div>
+      </div>
+    `;
+
+    // 綁定互動勾選事件
+    body.querySelectorAll('.enroll-check-row').forEach(row => {
+      const id = row.getAttribute('data-check-id');
+      const cb = row.querySelector('.enroll-checkbox');
+      const toggle = (newVal) => {
+        checkedMap[id] = newVal;
+        cb.checked = newVal;
+        row.classList.toggle('checked', newVal);
+        saveChecks();
+        const done = enroll.checklist.filter(item => !!checkedMap[item.id]).length;
+        const badge = document.getElementById('enroll-progress-badge');
+        if (badge) badge.textContent = `已準備 ${done} / ${enroll.checklist.length}`;
+      };
+      cb.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggle(cb.checked);
+      });
+      row.addEventListener('click', () => {
+        toggle(!cb.checked);
+      });
+    });
+
+    modal.classList.add('open');
+  }
+
   // 7. 地點清單 Modal (無 3D 亦能閱覽)
   function openListModal() {
     const modal = document.getElementById('main-modal');
+    const modalContent = modal.querySelector('.modal-content');
+    if (modalContent) modalContent.classList.remove('wide');
     const title = document.getElementById('modal-title');
     const body = document.getElementById('modal-body');
 
@@ -399,6 +611,8 @@ window.IslandUI = (function() {
   // 8. 探索小測驗與證書
   function openQuizModal() {
     const modal = document.getElementById('main-modal');
+    const modalContent = modal.querySelector('.modal-content');
+    if (modalContent) modalContent.classList.remove('wide');
     const title = document.getElementById('modal-title');
     const body = document.getElementById('modal-body');
 
@@ -467,6 +681,8 @@ window.IslandUI = (function() {
   // 9. 小安智能問答
   function openGuideModal() {
     const modal = document.getElementById('main-modal');
+    const modalContent = modal.querySelector('.modal-content');
+    if (modalContent) modalContent.classList.remove('wide');
     const title = document.getElementById('modal-title');
     const body = document.getElementById('modal-body');
 
@@ -474,13 +690,15 @@ window.IslandUI = (function() {
 
     body.innerHTML = `
       <div style="display: flex; gap: 10px; margin-bottom: 12px;">
-        <input type="text" id="guide-input" placeholder="請輸入關鍵字（例如：校長、生態、電話、班級、榮譽...）" style="flex: 1; padding: 10px 14px; border: 1.5px solid var(--primary); border-radius: 12px; font-size: 13.5px; background: var(--surface); color: var(--ink);">
+        <input type="text" id="guide-input" placeholder="請輸入關鍵字（例如：新生、學區、校長、生態、電話、榮譽...）" style="flex: 1; padding: 10px 14px; border: 1.5px solid var(--primary); border-radius: 12px; font-size: 13.5px; background: var(--surface); color: var(--ink);">
         <button class="btn-pill" id="guide-ask-btn" style="background: var(--primary); color: #fff;">查詢</button>
       </div>
       <div id="guide-result" style="background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-height: 120px; line-height: 1.6; font-size: 13.5px;">
-        🐛 你好！我是長安國小吉祥物小安！想了解學校的任何事，都可以直接問我喔！
+        🐛 你好！我是長安國小吉祥物小安！想了解學校的任何事（包含 116 學年度新生入學與學區），都可以直接問我喔！
       </div>
       <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px;">
+        <button class="bubble-btn q-tag" data-kw="新生">新生入學</button>
+        <button class="bubble-btn q-tag" data-kw="學區">學區查詢</button>
         <button class="bubble-btn q-tag" data-kw="班級">班級規模</button>
         <button class="bubble-btn q-tag" data-kw="校長">校長理念</button>
         <button class="bubble-btn q-tag" data-kw="生態">生態設施</button>
@@ -535,6 +753,8 @@ window.IslandUI = (function() {
   // 10. 校園地圖對照 Modal
   function openMapModal() {
     const modal = document.getElementById('main-modal');
+    const modalContent = modal.querySelector('.modal-content');
+    if (modalContent) modalContent.classList.remove('wide');
     const title = document.getElementById('modal-title');
     const body = document.getElementById('modal-body');
 
@@ -843,6 +1063,8 @@ window.IslandUI = (function() {
       window.IslandScene.flyToOverview();
     });
 
+    const dockEnroll = document.getElementById('dock-enrollment');
+    if (dockEnroll) dockEnroll.addEventListener('click', openEnrollmentModal);
     document.getElementById('dock-list').addEventListener('click', openListModal);
     document.getElementById('dock-bag').addEventListener('click', openBackpackModal);
     document.getElementById('dock-quiz').addEventListener('click', openQuizModal);
@@ -872,6 +1094,7 @@ window.IslandUI = (function() {
     updateLabels,
     openIslandDrawer,
     closeIslandDrawer,
+    openEnrollmentModal,
     showNPCDialogue,
     showAnimalBubble,
     addShell,
