@@ -140,9 +140,9 @@
       "name": "卓越榮譽島",
       "group": "校外榮譽",
       "intro": "師生卓越榮譽榜與即時競賽佳績",
-      "extra": "https://school.tc.edu.tw/open-message-rss/193661?kind=%E6%A0",
-      "extraLabel": "校園即時榮譽 RSS",
-      "link": "https://school.tc.edu.tw/open-message-rss/193661?kind=%E6%A0",
+      "extra": "https://school.tc.edu.tw/open-message/193661/page?open_kind_id=10",
+      "extraLabel": "校外榮譽公告",
+      "link": "https://school.tc.edu.tw/open-message/193661/page?open_kind_id=10",
       "stats": [
         { "label": "亮點計畫", "value": "卓越教學·優質發展" },
         { "label": "全國語文", "value": "國語朗讀特優" },
@@ -160,7 +160,7 @@
         "榮獲臺中市 115 年市長盃羽球錦標賽第二名及第四名"
       ],
       "details": {
-        "rssFeed": "動態看板定時抓取臺中市教育局開放校園最新公告與榮譽發布訊息。"
+        "honorBoard": "彙整臺中市教育局開放校園公告與長安國小最新榮譽佳績。"
       }
     }
   ],

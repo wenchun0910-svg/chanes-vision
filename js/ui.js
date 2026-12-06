@@ -203,13 +203,7 @@ window.IslandUI = (function() {
           <h4 style="font-size: 15px; margin-bottom: 8px; color: var(--primary-text);">✦ 內容亮點與指標</h4>
           <ul class="points-list">${pointsHtml}</ul>
         </div>
-        <div style="border-top: 1px dashed var(--line); padding-top: 12px;">
-          <p style="font-size: 12.5px; color: var(--muted); margin-bottom: 10px;">
-            📌 ${island.extraLabel || '資料來源'}：<br>
-            <a href="${island.extra || island.link}" target="_blank" rel="noopener noreferrer" style="color: var(--primary-text); font-weight: 600; word-break: break-all;">
-              ${island.extra || island.link}
-            </a>
-          </p>
+        <div style="border-top: 1px dashed var(--line); padding-top: 14px;">
           <a href="${island.link || island.extra}" target="_blank" rel="noopener noreferrer" class="link-btn-block">
             🚀 前往 ${island.name} 專屬頁面 ↗
           </a>
