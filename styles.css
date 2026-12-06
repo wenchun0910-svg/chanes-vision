@@ -492,7 +492,7 @@ html[data-theme="night"] .top-enrollment-btn:hover {
 @media (max-width: 1180px) {
   .top-enrollment-wrap {
     position: fixed;
-    top: 86px;
+    top: 132px;
     left: 20px;
     margin: 0;
   }
@@ -1300,17 +1300,18 @@ html[data-theme="night"] .enroll-table tbody tr:nth-child(even) {
   transform: rotate(-10deg);
 }
 
-/* 網頁左下角計數器位置與高對比主題連動 */
+/* 網頁左上方標題下方：訪客計數器位置與高對比主題連動 */
 .visit-pill {
-  position: absolute !important;
-  bottom: calc(var(--safe-bottom) + 80px) !important;
+  position: fixed !important;
+  top: 86px !important;
+  bottom: auto !important;
   left: 20px !important;
   z-index: 10 !important;
   pointer-events: auto !important;
   border-radius: 20px !important;
   background: var(--glass-bg) !important;
   color: var(--ink) !important;
-  border: 1.5px solid var(--line) !important;
+  border: 2px solid var(--line) !important;
   box-shadow: var(--shadow) !important;
 }
 
@@ -1375,8 +1376,13 @@ html[data-theme="night"] .enroll-table tbody tr:nth-child(even) {
     display: block;
   }
   .visit-pill {
-    bottom: calc(var(--safe-bottom) + 70px) !important;
+    top: 70px !important;
+    bottom: auto !important;
     left: 10px !important;
+  }
+  .top-enrollment-wrap {
+    top: 112px;
+    left: 10px;
   }
 }
 
@@ -1434,10 +1440,15 @@ html[data-theme="night"] .enroll-table tbody tr:nth-child(even) {
     padding: 0;
     font-size: 14px;
   }
+  .visit-pill {
+    top: 50px !important;
+    bottom: auto !important;
+    left: 8px !important;
+  }
   .top-enrollment-wrap {
     position: fixed;
-    top: 52px;
-    left: 10px;
+    top: 86px;
+    left: 8px;
     margin: 0;
   }
   .top-enrollment-btn {
