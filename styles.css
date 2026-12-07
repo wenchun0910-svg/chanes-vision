@@ -443,12 +443,15 @@ html[data-theme="night"] .island-label:nth-of-type(6) .badge { background: #ffd1
   z-index: 12;
   pointer-events: none;
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .top-enrollment-btn {
   pointer-events: auto;
   min-height: 48px;
-  padding: 10px 24px;
+  padding: 10px 20px;
   border-radius: 999px;
   border: 2.5px solid #ffffff;
   background: linear-gradient(135deg, #c2410c, #ea580c);
@@ -457,6 +460,7 @@ html[data-theme="night"] .island-label:nth-of-type(6) .badge { background: #ffd1
   font-size: 16.5px;
   font-weight: 700;
   letter-spacing: 0.6px;
+  text-decoration: none;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -478,6 +482,20 @@ html[data-theme="night"] .island-label:nth-of-type(6) .badge { background: #ffd1
   box-shadow: 0 2px 0 #7c2d12, 0 6px 14px rgba(124, 45, 18, 0.35);
 }
 
+.top-files-btn {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  box-shadow: 0 5px 0 #1e3a8a, 0 10px 24px rgba(30, 58, 138, 0.4), 0 0 0 4px rgba(147, 197, 253, 0.45);
+}
+
+.top-files-btn:hover {
+  background: linear-gradient(135deg, #1e40af, #1d4ed8);
+  box-shadow: 0 7px 0 #1e3a8a, 0 14px 28px rgba(30, 58, 138, 0.48), 0 0 0 5px rgba(147, 197, 253, 0.62);
+}
+
+.top-files-btn:active {
+  box-shadow: 0 2px 0 #1e3a8a, 0 6px 14px rgba(30, 58, 138, 0.35);
+}
+
 html[data-theme="night"] .top-enrollment-btn {
   background: linear-gradient(135deg, #fbbf24, #fde047);
   color: #160e24;
@@ -489,7 +507,18 @@ html[data-theme="night"] .top-enrollment-btn:hover {
   background: linear-gradient(135deg, #fde047, #fef08a);
 }
 
-@media (max-width: 1180px) {
+html[data-theme="night"] .top-files-btn {
+  background: linear-gradient(135deg, #38bdf8, #7dd3fc);
+  color: #0c192c;
+  border-color: #ffffff;
+  box-shadow: 0 5px 0 #0369a1, 0 10px 24px rgba(56, 189, 248, 0.42), 0 0 0 4px rgba(125, 211, 252, 0.35);
+}
+
+html[data-theme="night"] .top-files-btn:hover {
+  background: linear-gradient(135deg, #7dd3fc, #bae6fd);
+}
+
+@media (max-width: 1260px) {
   .top-enrollment-wrap {
     position: fixed;
     top: 132px;
@@ -1450,11 +1479,13 @@ html[data-theme="night"] .enroll-table tbody tr:nth-child(even) {
     top: 86px;
     left: 8px;
     margin: 0;
+    gap: 8px;
   }
   .top-enrollment-btn {
     min-height: 38px;
-    padding: 6px 14px;
-    font-size: 13.5px;
+    padding: 6px 11px;
+    font-size: 13px;
+    gap: 5px;
   }
   .island-toast {
     top: 98px;
