@@ -612,7 +612,42 @@ window.IslandUI = (function() {
     modal.classList.add('open');
   }
 
-  // 8. 探索小測驗與證書
+  // 8. 探索小測驗與證書（每次從題庫隨機抽取 5 題，選項亦隨機打亂）
+  let lastQuizIds = [];
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function pickRandomQuizQuestions(pool, count = 5) {
+    const total = Math.min(count, pool.length);
+    // 優先從上一輪未出現過的題目中隨機抽選，避免連續兩輪題目重複
+    const freshPool = pool.filter(q => !lastQuizIds.includes(q.id));
+    let picked = shuffleArray(freshPool).slice(0, total);
+    if (picked.length < total) {
+      const pickedIds = new Set(picked.map(q => q.id));
+      const remaining = pool.filter(q => !pickedIds.has(q.id));
+      picked = picked.concat(shuffleArray(remaining).slice(0, total - picked.length));
+    }
+    lastQuizIds = picked.map(q => q.id);
+
+    // 同步隨機打亂每題的選項順序，並重算正確答案索引
+    return picked.map(q => {
+      const tagged = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+      const shuffledOpts = shuffleArray(tagged);
+      return {
+        ...q,
+        options: shuffledOpts.map(o => o.text),
+        answer: shuffledOpts.findIndex(o => o.isCorrect)
+      };
+    });
+  }
+
   function openQuizModal() {
     const modal = document.getElementById('main-modal');
     const modalContent = modal.querySelector('.modal-content');
@@ -622,9 +657,11 @@ window.IslandUI = (function() {
 
     title.textContent = '📝 長安願景島探索小測驗';
 
+    const quizPool = content.quiz || [];
+    const QUIZ_COUNT = 5;
     let currentQ = 0;
     let score = 0;
-    const quizList = content.quiz || [];
+    let quizList = pickRandomQuizQuestions(quizPool, QUIZ_COUNT);
 
     function renderQuestion() {
       if (currentQ >= quizList.length) {
@@ -638,12 +675,13 @@ window.IslandUI = (function() {
           </div>
           <div style="display: flex; gap: 10px; justify-content: center; margin-top: 14px;">
             <button class="btn-pill" onclick="window.print();">🖨️ 列印證書</button>
-            <button class="btn-pill" id="cert-restart-btn">🔄 再測一次</button>
+            <button class="btn-pill" id="cert-restart-btn">🔄 隨機再測 5 題</button>
           </div>
         `;
         body.querySelector('#cert-restart-btn').addEventListener('click', () => {
           currentQ = 0;
           score = 0;
+          quizList = pickRandomQuizQuestions(quizPool, QUIZ_COUNT);
           renderQuestion();
         });
         return;
@@ -657,7 +695,7 @@ window.IslandUI = (function() {
       `).join('');
 
       body.innerHTML = `
-        <div style="font-size: 12.5px; color: var(--accent-text); font-weight: bold; margin-bottom: 6px;">第 ${currentQ + 1} 題 / 共 ${quizList.length} 題</div>
+        <div style="font-size: 12.5px; color: var(--accent-text); font-weight: bold; margin-bottom: 6px;">🎲 隨機出題 · 第 ${currentQ + 1} 題 / 共 ${quizList.length} 題（題庫共 ${quizPool.length} 題）</div>
         <h4 style="font-size: 15px; margin-bottom: 12px; line-height: 1.5; color: var(--ink);">${q.question}</h4>
         <div id="quiz-opts">${optHtml}</div>
         <div style="font-size: 12px; color: var(--muted); margin-top: 8px;">💡 提示：${q.hint}</div>
